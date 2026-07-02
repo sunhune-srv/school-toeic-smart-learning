@@ -1,0 +1,98 @@
+DirectoryIndex index.html index.php
+DirectorySlash On
+
+RewriteEngine On
+RewriteBase /
+
+# =========================================================
+# -1) 技術文件保護：禁止外部直接存取 doc/ 內的 Markdown 文件
+#     文件僅供伺服器端/檔案系統閱讀，不透過 Web URL 對外公開。
+# =========================================================
+RewriteRule ^doc(?:/|$) - [F,L]
+
+# =========================================================
+# -1.5) 私有後端目錄保護：禁止外部直接存取 backend/
+#       PHP require/include 走檔案系統，不受此 URL 阻擋影響。
+# =========================================================
+RewriteRule ^backend(?:/|$) - [F,L]
+RewriteRule ^database(?:/|$) - [F,L]
+
+# =========================================================
+# -1.6) 敏感檔案保護：避免設定、版本庫、備份、log、SQL dump 外洩
+# =========================================================
+RewriteRule (^|/)\.git(?:/|$) - [F,L]
+RewriteRule (^|/)\.env$ - [F,L]
+RewriteRule (^|/)composer\.(json|lock)$ - [F,L]
+RewriteRule (^|/)config\.json$ - [F,L]
+RewriteRule (^|/).*\.(log|sql|bak|backup|old|tmp)$ - [F,L]
+
+# frontend 允許放 HTML/CSS/JS/圖片等靜態資源，但不允許直接執行 PHP。
+RewriteRule ^frontend/.*\.php$ - [F,L]
+
+# =========================================================
+# 0) 先放行特定目錄：避免 error_page 的 css/js 被 rewrite 成 HTML
+# =========================================================
+RewriteRule ^error_page/ - [L]
+RewriteRule ^frontend/ - [L]
+
+# =========================================================
+# 1) API：/api/* -> /api.php/*
+# =========================================================
+RewriteRule ^api(?:/(.*))?$ api.php/$1 [L,QSA]
+RewriteRule ^api\.php(?:/(.*))?$ - [L]
+
+# =========================================================
+# 1.5) 保險：目錄沒結尾 / 自動 301 補上 /
+#      (僅非 API，且僅當實體是資料夾)
+# =========================================================
+RewriteCond %{REQUEST_URI} !^/api(?:/|$)
+RewriteCond %{REQUEST_URI} !^/api.php(?:/|$)
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^(.+[^/])$ $1/ [R=301,L]
+
+# =========================================================
+# 2) 目錄結尾自動補 index.html / index.php（僅非 API）
+# =========================================================
+RewriteCond %{REQUEST_URI} !^/api(?:/|$)
+RewriteCond %{REQUEST_URI} !^/api.php(?:/|$)
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_FILENAME}/index.html -f
+RewriteRule ^(.*/)$ $1index.html [L]
+
+RewriteCond %{REQUEST_URI} !^/api(?:/|$)
+RewriteCond %{REQUEST_URI} !^/api.php(?:/|$)
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_FILENAME}/index.php -f
+RewriteRule ^(.*/)$ $1index.php [L]
+
+# =========================================================
+# 3) 已存在的檔案直接放行
+# =========================================================
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+# =========================================================
+# 4) 非 API 且不在 frontend/error_page 的路徑才導向 frontend
+# =========================================================
+RewriteCond %{REQUEST_URI} !^/api(?:/|$)
+RewriteCond %{REQUEST_URI} !^/api.php(?:/|$)
+RewriteCond %{REQUEST_URI} !^/view\.php(?:/|$)
+RewriteCond %{REQUEST_URI} !^/frontend(?:/|$)
+RewriteCond %{REQUEST_URI} !^/error_page(?:/|$)
+RewriteRule ^(.*)$ view.php [L,QSA]
+
+# =========================================================
+# 5) 自訂錯誤頁：404 / 403 / 500
+#    (檔案存在才套用，避免錯誤鏈)
+# =========================================================
+<If "-f '%{DOCUMENT_ROOT}/error_page/error_404.html'">
+  ErrorDocument 404 /error_page/error_404.html
+</If>
+
+<If "-f '%{DOCUMENT_ROOT}/error_page/error_403.html'">
+  ErrorDocument 403 /error_page/error_403.html
+</If>
+
+<If "-f '%{DOCUMENT_ROOT}/error_page/error_500.html'">
+  ErrorDocument 500 /error_page/error_500.html
+</If>

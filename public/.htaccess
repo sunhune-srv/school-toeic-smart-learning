@@ -1,0 +1,25 @@
+Options -Indexes
+DirectoryIndex view.php index.php index.html
+DirectorySlash On
+
+RewriteEngine On
+RewriteBase /
+
+# Public document root mode: only files under public/ are directly served.
+RewriteRule (^|/)\. - [F,L]
+RewriteRule (^|/).+\.(?:log|sql|bak|backup|old|tmp|ini|env)$ - [F,L]
+
+# API: /api/* -> /api.php/*
+RewriteRule ^api(?:/(.*))?$ api.php/$1 [L,QSA]
+RewriteRule ^api\.php(?:/(.*))?$ - [L]
+
+# Existing public assets may be served directly.
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+# Everything else is handled by the legacy view entry through public/view.php.
+RewriteRule ^(.*)$ view.php [L,QSA]
+
+ErrorDocument 403 /error_page/error_403.html
+ErrorDocument 404 /error_page/error_404.html
+ErrorDocument 500 /error_page/error_500.html

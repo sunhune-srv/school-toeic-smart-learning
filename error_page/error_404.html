@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>404 | Not Found</title>
+  <meta name="robots" content="noindex, nofollow" />
+
+  <!-- 重要：用站點根路徑的絕對路徑，避免在深層 URL 下解析錯 -->
+  <link rel="stylesheet" href="/error_page/error_404_css.css" />
+</head>
+<body>
+  <div class="fx" aria-hidden="true">
+    <div class="scanlines"></div>
+    <div class="noise"></div>
+    <div class="glow glow-a"></div>
+    <div class="glow glow-b"></div>
+  </div>
+
+  <main class="panel" role="main">
+    <header class="top">
+      <div class="code" data-code="404">
+        <span class="code-main">404</span>
+        <span class="code-sub">NOT FOUND</span>
+      </div>
+      <div class="headline">
+        <h1 class="title">目標不存在或已被移除</h1>
+        <p class="desc">請確認路徑是否正確。若你是從舊連結進入，資源可能已搬移。</p>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="kv">
+        <div class="k">TIME</div>
+        <div class="v mono" id="t">--</div>
+      </div>
+      <div class="kv">
+        <div class="k">PATH</div>
+        <div class="v mono" id="p">--</div>
+      </div>
+      <div class="kv">
+        <div class="k">REQUEST ID</div>
+        <div class="v mono" id="rid">--</div>
+      </div>
+      <div class="kv">
+        <div class="k">STATUS</div>
+        <div class="v mono">HTTP 404</div>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button class="btn" id="goRoot" type="button">返回首頁（rootUrl）</button>
+    </div>
+  </main>
+
+  <script src="/error_page/error_404_js.js" defer></script>
+</body>
+</html>

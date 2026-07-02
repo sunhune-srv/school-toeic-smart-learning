@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Deploy OK | testing_web</title>
+  <meta name="robots" content="noindex, nofollow" />
+
+  <link rel="stylesheet" href="/ex_show_test/index_css.css" />
+</head>
+
+<body>
+  <div class="fx" aria-hidden="true">
+    <div class="grid"></div>
+    <div class="scanlines"></div>
+    <div class="glow a"></div>
+    <div class="glow b"></div>
+  </div>
+
+  <div class="wrap">
+    <main class="panel" role="main" aria-label="部署確認頁">
+      <header class="top">
+        <div class="badge" aria-label="deploy status">
+          <span class="main">DEPLOY OK</span>
+          <span class="sub">SERVICE ONLINE</span>
+        </div>
+
+        <div class="headline">
+          <h1>部署成功確認頁</h1>
+          <p>
+            看到此畫面代表：DNS / TLS / Web Server / 靜態檔案輸出路徑至少有一條可用。<br />
+            下方會做最小自檢（直接抓 error_page 靜態檔），用來快速排除 rewrite / MIME type 問題。
+          </p>
+        </div>
+      </header>
+
+      <section class="kvs" aria-label="Runtime Info">
+        <div class="kv">
+          <div class="k">TIME (CLIENT)</div>
+          <div class="v mono" id="time">--</div>
+        </div>
+        <div class="kv">
+          <div class="k">PATH</div>
+          <div class="v mono" id="path">--</div>
+        </div>
+        <div class="kv">
+          <div class="k">HOST</div>
+          <div class="v mono" id="host">--</div>
+        </div>
+        <div class="kv">
+          <div class="k">USER AGENT</div>
+          <div class="v mono" id="ua">--</div>
+        </div>
+      </section>
+
+      <section class="checks" aria-label="Self Checks">
+        <h2>SELF CHECKS</h2>
+
+        <div class="row">
+          <div class="name mono">/error_page/error_404.html</div>
+          <div class="meta">
+            <span class="pill" id="c404">PENDING</span>
+            <span class="pill mono" id="s404">--</span>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="name mono">/error_page/error_403.html</div>
+          <div class="meta">
+            <span class="pill" id="c403">PENDING</span>
+            <span class="pill mono" id="s403">--</span>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="name mono">/error_page/error_500.html</div>
+          <div class="meta">
+            <span class="pill" id="c500">PENDING</span>
+            <span class="pill mono" id="s500">--</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="actions" aria-label="Actions">
+        <button class="btn ghost" id="reload" type="button">重新整理</button>
+      </div>
+
+      <footer class="foot">
+        <span class="mono">BUILD: <span id="build">--</span></span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/ex_show_test/index_js.js" defer></script>
+</body>
+</html>

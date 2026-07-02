@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>500 | Server Error</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="stylesheet" href="/error_page/error_500_css.css" />
+</head>
+<body>
+  <div class="fx" aria-hidden="true">
+    <div class="scanlines"></div>
+    <div class="noise"></div>
+    <div class="glow glow-a"></div>
+    <div class="glow glow-b"></div>
+  </div>
+
+  <main class="panel" role="main">
+    <header class="top">
+      <div class="code" data-code="500">
+        <span class="code-main">500</span>
+        <span class="code-sub">SERVER ERROR</span>
+      </div>
+      <div class="headline">
+        <h1 class="title">伺服器內部錯誤</h1>
+        <p class="desc">這通常是後端例外、依賴服務故障或設定問題引起。請稍後重試或聯繫管理員。</p>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="kv">
+        <div class="k">TIME</div>
+        <div class="v mono" id="t">--</div>
+      </div>
+      <div class="kv">
+        <div class="k">PATH</div>
+        <div class="v mono" id="p">--</div>
+      </div>
+      <div class="kv">
+        <div class="k">REQUEST ID</div>
+        <div class="v mono" id="rid">--</div>
+      </div>
+      <div class="kv">
+        <div class="k">STATUS</div>
+        <div class="v mono">HTTP 500</div>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button class="btn" id="goRoot" type="button">返回首頁（rootUrl）</button>
+    </div>
+  </main>
+
+  <script src="/error_page/error_500_js.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# Ignore backend logs directory (and all contents)
+backend/logs/
+backend/runtime/
+backend/backups/
+backend/database/DB_backup/
+
+# Ignore backend config secret/local config
+backend/config/config.json
+
+# Ignore backend core dns_cache
+backend/core/dns_cache
+
+# Ignore backend tests
+backend/tests
+
+#vscode
+.vscode/

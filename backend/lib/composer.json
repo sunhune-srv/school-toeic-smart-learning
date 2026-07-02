@@ -1,0 +1,7 @@
+{
+    "require": {
+        "endroid/qr-code": "*",
+        "acmephp/core": "^2.1",
+        "acmephp/ssl": "^2.1"
+    }
+}

@@ -1,0 +1,188 @@
+{
+    "sh_tools_lib_version": "0.0.1",
+    "app_env": "development",
+    "debug": false,
+    "can_register_by_self": false,
+    "content_admin": {
+        "update_content": false,
+        "admin_token": "",
+        "data_dir": "backend/data",
+        "max_upload_bytes": 20971520
+    },
+    "app_key": "",
+    "security": {
+        "enable_csrf": true,
+        "enable_cors": false,
+        "cors": {
+            "allow_origins": [],
+            "allow_methods": [
+                "GET",
+                "POST",
+                "PUT",
+                "PATCH",
+                "DELETE",
+                "OPTIONS"
+            ],
+            "allow_headers": [
+                "Content-Type",
+                "Authorization",
+                "X-CSRF-Token",
+                "X-Admin-Token"
+            ],
+            "allow_credentials": true
+        },
+        "csrf": {
+            "methods": [
+                "POST",
+                "PUT",
+                "PATCH",
+                "DELETE"
+            ],
+            "header": "x-csrf-token",
+            "field": "_csrf",
+            "session_key": "csrf_token",
+            "ttl": 7200,
+            "max_tokens": 10,
+            "consume": false,
+            "fail_status": 419
+        },
+        "headers": {
+            "enabled": true,
+            "csp_report_only": false,
+            "hsts": {
+                "enabled": false,
+                "max_age": 31536000,
+                "include_subdomains": false,
+                "preload": false
+            }
+        }
+    },
+    "logging": {
+        "request_log": true
+    },
+    "sql_protection": {
+        "enabled": false,
+        "mode": "enforce",
+        "age_path": "age",
+        "public_key_file": "",
+        "checkpoint_dir": "/var/backups/testing_web/checkpoints",
+        "journal_dir": "/var/lib/testing_web/replay_journal",
+        "log_dir": "backend/logs/sql_protection",
+        "require_public_key": true,
+        "require_age_binary": false,
+        "block_sql_when_invalid": true,
+        "checkpoint_tmp_dir": "/var/backups/testing_web/tmp",
+        "journal_enabled": true,
+        "journal_fail_closed": true,
+        "journal_record_select": false,
+        "journal_store_params": true,
+        "encrypt_checkpoints": true,
+        "archive_plaintext_cleanup": true
+    },
+    "framework_check": {
+        "enabled": true,
+        "check_sql": true,
+        "check_sql_read": true,
+        "check_age": true,
+        "check_sql_protection": true,
+        "check_mariadb_binlog": true,
+        "check_checkpoint": true
+    },
+    "migration": {
+        "backup": {
+            "enabled": true,
+            "dir": "backend/database/DB_backup",
+            "mysqldump_path": "mysqldump",
+            "pg_dump_path": "pg_dump"
+        },
+        "write_lock": {
+            "enabled": false,
+            "retry_after": 120
+        }
+    },
+    "sql": {
+        "enabled": false,
+        "ip": "",
+        "account": "",
+        "password": "",
+        "db_name": ""
+    },
+    "turnstile": {
+        "enabled": false,
+        "public_token": "",
+        "private_token": "",
+        "verify_url": "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+        "timeout_sec": 5,
+        "clearance_ttl": 3600
+    },
+    "rate_limit": {
+        "enabled": true,
+        "default_policy": "default",
+        "identity": {
+            "trust_cf_connecting_ip": false,
+            "client_cookie": "tw_client_id"
+        },
+        "hard_abuse": {
+            "enabled": true,
+            "block_status": 403,
+            "auto_ban": true,
+            "ban_seconds": 86400,
+            "ban_score_threshold": 100,
+            "score_decay_half_life_sec": 900,
+            "suspicious_path_score": 100,
+            "block_suspicious_paths": true,
+            "suspicious_path_needles": [
+                "/.env",
+                "/.git",
+                "/wp-admin",
+                "/phpmyadmin",
+                "../",
+                "%2e%2e"
+            ]
+        },
+        "policies": {
+            "default": {
+                "enabled": true,
+                "type": "token_bucket",
+                "identifier": "client",
+                "capacity": 120,
+                "refill_per_sec": 2,
+                "cost": 1,
+                "on_limit": "reject"
+            },
+            "strict": {
+                "enabled": true,
+                "type": "fixed_window",
+                "identifier": "ip",
+                "window_sec": 60,
+                "max_requests": 30,
+                "on_limit": "turnstile"
+            },
+            "login": {
+                "enabled": true,
+                "type": "fixed_window",
+                "identifier": "ip",
+                "window_sec": 600,
+                "max_requests": 20,
+                "on_limit": "turnstile"
+            },
+            "upload_init": {
+                "enabled": true,
+                "type": "fixed_window",
+                "identifier": "user",
+                "window_sec": 60,
+                "max_requests": 5,
+                "on_limit": "reject"
+            },
+            "upload_chunk": {
+                "enabled": true,
+                "type": "token_bucket",
+                "identifier": "user",
+                "capacity": 240,
+                "refill_per_sec": 8,
+                "cost": 1,
+                "on_limit": "reject"
+            }
+        }
+    }
+}
